@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam</title>
+    <style>
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .form-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        label {
+            width: 110px;
+        }
+        input[type="text"], input[type="password"] {
+            flex: 1;
+        }
+        input[type="submit"], input[type="button"] {
+            padding: 10px 20px;
+            margin-right: 10px;
+        }
+        #error-message {
+            color: red;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>FILL THE FORM TO LOG IN</h1>
+        <div id="error-message"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">USER-NAME:</label>
+                <input type="text" id="username" name="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">PASSWORD:</label>
+                <input type="password" id="password" name="password">
+            </div>
+
+            <input type="submit" value="Log In">
+            <input type="button" value="Exit" onclick="window.location.href='exit.html'">
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            var userField = document.getElementById("username").value;
+            var passField = document.getElementById("password").value;
+            var errorDiv = document.getElementById("error-message");
+            
+            errorDiv.innerHTML = "";
+
+            if (userField === "" || passField === "") {
+                errorDiv.innerHTML = "one of the fields is empty";
+                return;
+            }
+
+            if (userField === "justin" && passField === "28362") {
+                window.location.href = "Web.html";
+            } else {
+                errorDiv.innerHTML = "please enter the correct values as defined";
+            }
+        });
+    </script>
+</body>
+</html>
